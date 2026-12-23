@@ -1,0 +1,98 @@
+% Currículo para Lever (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - O sistema extrai nome, empresa e contatos para o seu perfil.
+% - Por isso a experiência vem cedo e a empresa abre cada item.
+% - Imagens não são lidas.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par}
+
+% ============ DICAS ============
+% As dicas aparecem em azul no PDF.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}Dica: #1\par}\vspace{1pt}\fi}
+\hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
+
+\begin{document}
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Lever (dados fictícios).} O sistema extrai nome, empresa e contatos para o seu perfil. Por isso a experiência vem cedo e a empresa abre cada item. Imagens não são lidas.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Marina Exemplo da Silva\par}
+{\large Desenvolvedora Back-end Júnior\par}
+Niterói, RJ | (21) 90000-0000 | marina.exemplo@example.com\par
+linkedin.com/in/marina-exemplo | github.com/marina-exemplo\par
+\dica{mantenha nome e contatos no corpo da página, sem ícones, foto ou cabeçalho do Word. Escreva os links por extenso. Não informe CPF, RG ou endereço completo.}
+
+\section*{Resumo Profissional}
+\dica{em até três linhas, diga o que você faz, uma prova concreta e o cargo que procura, com o mesmo nome usado no anúncio.}
+Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 3 horas para 20 minutos a geração de um relatório semanal. Busco vaga de Desenvolvedora Back-end Júnior.\par
+
+\section*{Experiência Profissional}
+\dica{aqui a empresa vem antes do cargo, para facilitar a conferência do que o sistema extraiu. Depois do envio, confira nome, empresa e contato.}
+\cargo{Empresa Fictícia Ltda. | Estagiária de Desenvolvimento de Software}
+03/2025 - 03/2026 | Rio de Janeiro, RJ\par
+\begin{itemize}
+  \item Desenvolvi API REST em Python e Flask para cadastro de clientes, usada por 15 pessoas.
+  \item Automatizei o relatório semanal de vendas, reduzindo o tempo de 3 horas para 20 minutos.
+\end{itemize}
+
+\section*{Projetos}
+\dica{sem experiência formal? Projetos contam. Informe seu papel, as tecnologias e o link do código.}
+\cargo{Agenda de Consultas | Projeto acadêmico}
+08/2025 - 12/2025 | github.com/marina-exemplo/agenda\par
+\begin{itemize}
+  \item Criei o back-end em Node.js e MySQL, com 12 rotas e autenticação de usuários.
+  \item Escrevi 30 testes automatizados e a documentação da API.
+\end{itemize}
+
+\section*{Habilidades}
+\dica{separe por tipo e use a grafia da vaga (Node.js, não Node). Liste só o que você consegue explicar em uma entrevista.}
+\begin{itemize}
+  \item Linguagens: Python, JavaScript, SQL
+  \item Back-end: Flask, Node.js, APIs REST
+  \item Bancos de dados: MySQL, PostgreSQL
+  \item Ferramentas: Git, GitHub, Docker, Linux
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{escreva o nome completo do curso, a instituição e a situação: em andamento, concluído ou previsão.}
+\cargo{Tecnólogo em Análise e Desenvolvimento de Sistemas | Faculdade Exemplo}
+02/2024 - 07/2026 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{coloque nome, instituição e ano. Prefira os que têm relação com a vaga.}
+\begin{itemize}
+  \item Curso de Fundamentos de Banco de Dados, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{seja honesto quanto ao nível, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário, leitura técnica
+\end{itemize}
+
+\end{document}
