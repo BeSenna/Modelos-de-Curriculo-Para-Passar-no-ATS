@@ -1,8 +1,8 @@
 % Currículo para Workday (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - Um dado por linha, na ordem comum do formulário.
-% - Use a mesma informação no currículo e no formulário.
+% - Os campos Idiomas e Habilidades não são preenchidos a partir do currículo: preencha à mão.
 % - Imagens pioram a leitura.
+% - Um dado por linha facilita conferir o formulário.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -12,6 +12,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -39,7 +42,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Workday (dados fictícios).} Um dado por linha, na ordem comum do formulário. Use a mesma informação no currículo e no formulário. Imagens pioram a leitura.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Workday (dados fictícios).} Os campos Idiomas e Habilidades não são preenchidos a partir do currículo: preencha à mão. Imagens pioram a leitura. Um dado por linha facilita conferir o formulário.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
@@ -52,7 +55,7 @@ linkedin.com/in/marina-exemplo | github.com/marina-exemplo\par
 Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 3 horas para 20 minutos a geração de um relatório semanal. Busco vaga de Desenvolvedora Back-end Júnior.\par
 
 \section*{Experiência Profissional}
-\dica{o preenchimento automático costuma errar aqui. Com um dado por linha, fica fácil conferir e copiar. Use sempre MM/AAAA.}
+\dica{o resultado do preenchimento automático varia com o formato e a ordem das palavras. Confira cada campo e use sempre MM/AAAA.}
 Cargo: Estagiária de Desenvolvimento de Software\par
 Empresa: Empresa Fictícia Ltda.\par
 Local: Rio de Janeiro, RJ\par
@@ -73,7 +76,7 @@ Início: 02/2024\par
 Conclusão: 07/2026\par
 
 \section*{Habilidades}
-\dica{separe por tipo e use a grafia da vaga (Node.js, não Node). Liste só o que você consegue explicar em uma entrevista.}
+\dica{este campo não é preenchido automaticamente no Workday. Copie daqui para o formulário, com a grafia da vaga.}
 \begin{itemize}
   \item Linguagens: Python, JavaScript, SQL
   \item Back-end: Flask, Node.js, APIs REST
@@ -97,7 +100,7 @@ Conclusão: 07/2026\par
 \end{itemize}
 
 \section*{Idiomas}
-\dica{seja honesto quanto ao nível, pois ele pode ser testado na entrevista.}
+\dica{também não é preenchido automaticamente. Informe o nível com honestidade.}
 \begin{itemize}
   \item Português: nativo | Inglês: intermediário, leitura técnica
 \end{itemize}

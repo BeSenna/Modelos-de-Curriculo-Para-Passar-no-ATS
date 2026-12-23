@@ -1,7 +1,7 @@
 % Currículo para Sólides (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - Complete também o cadastro e o teste comportamental (Profiler).
-% - Responda ao teste com sinceridade.
+% - A Candidatura Rápida aceita currículo em PDF ou importado do LinkedIn.
+% - Habilidades, idiomas e formação podem ser pedidos depois: acompanhe o e-mail e responda ao teste Profiler com sinceridade.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Sólides (dados fictícios).} Complete também o cadastro e o teste comportamental (Profiler). Responda ao teste com sinceridade.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Sólides (dados fictícios).} A Candidatura Rápida aceita currículo em PDF ou importado do LinkedIn. Habilidades, idiomas e formação podem ser pedidos depois: acompanhe o e-mail e responda ao teste Profiler com sinceridade.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}

@@ -1,6 +1,6 @@
 % Currículo para Bullhorn (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - Usado por consultorias de recrutamento.
+% - Usado por consultorias de recrutamento. Aceita PDF, DOC e DOCX.
 % - Formatação leve: sem imagens, colunas, tabelas, cabeçalho ou rodapé.
 
 \documentclass[11pt,a4paper]{article}
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Bullhorn (dados fictícios).} Usado por consultorias de recrutamento. Formatação leve: sem imagens, colunas, tabelas, cabeçalho ou rodapé.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Bullhorn (dados fictícios).} Usado por consultorias de recrutamento. Aceita PDF, DOC e DOCX. Formatação leve: sem imagens, colunas, tabelas, cabeçalho ou rodapé.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}

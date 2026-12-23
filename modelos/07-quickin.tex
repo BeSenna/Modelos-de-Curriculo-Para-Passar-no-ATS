@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Quickin (dados fictícios).} Envie PDF com texto real, nunca imagem ou digitalização. A leitura depende da estrutura: mantenha os títulos das seções.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Quickin (dados fictícios).} Envie PDF ou Word com texto real, nunca imagem ou digitalização. A leitura depende da estrutura: mantenha os títulos das seções.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}

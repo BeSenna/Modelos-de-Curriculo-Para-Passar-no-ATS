@@ -1,8 +1,8 @@
 % Currículo para Lever (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
 % - O sistema extrai nome, empresa e contatos para o seu perfil.
-% - Por isso a experiência vem cedo e a empresa abre cada item.
-% - Imagens não são lidas.
+% - Imagens e documentos escaneados podem não ser lidos.
+% - Teste: se der para selecionar o texto do PDF, ele pode ser lido.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -12,6 +12,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -39,7 +42,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Lever (dados fictícios).} O sistema extrai nome, empresa e contatos para o seu perfil. Por isso a experiência vem cedo e a empresa abre cada item. Imagens não são lidas.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Lever (dados fictícios).} O sistema extrai nome, empresa e contatos para o seu perfil. Imagens e documentos escaneados podem não ser lidos. Teste: se der para selecionar o texto do PDF, ele pode ser lido.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
@@ -52,7 +55,7 @@ linkedin.com/in/marina-exemplo | github.com/marina-exemplo\par
 Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 3 horas para 20 minutos a geração de um relatório semanal. Busco vaga de Desenvolvedora Back-end Júnior.\par
 
 \section*{Experiência Profissional}
-\dica{aqui a empresa vem antes do cargo, para facilitar a conferência do que o sistema extraiu. Depois do envio, confira nome, empresa e contato.}
+\dica{por escolha deste modelo, a empresa vem antes do cargo, para facilitar a conferência do que o sistema extraiu.}
 \cargo{Empresa Fictícia Ltda. | Estagiária de Desenvolvimento de Software}
 03/2025 - 03/2026 | Rio de Janeiro, RJ\par
 \begin{itemize}

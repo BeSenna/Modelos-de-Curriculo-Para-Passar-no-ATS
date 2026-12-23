@@ -1,7 +1,7 @@
 % Currículo para Vagas.com (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - O currículo é preenchido no site: use este arquivo como roteiro para copiar.
-% - As empresas podem filtrar por palavras-chave.
+% - Roteiro na ordem do formulário do site, para copiar campo a campo.
+% - Atualize o currículo ao menos a cada seis meses: isso influencia as buscas.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,16 +41,16 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Vagas.com (dados fictícios).} O currículo é preenchido no site: use este arquivo como roteiro para copiar. As empresas podem filtrar por palavras-chave.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Vagas.com (dados fictícios).} Roteiro na ordem do formulário do site, para copiar campo a campo. Atualize o currículo ao menos a cada seis meses: isso influencia as buscas.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
 Niterói, RJ | (21) 90000-0000 | marina.exemplo@example.com\par
 linkedin.com/in/marina-exemplo | github.com/marina-exemplo\par
-\dica{mantenha nome e contatos no corpo da página, sem ícones, foto ou cabeçalho do Word. Escreva os links por extenso. Não informe CPF, RG ou endereço completo.}
+\dica{confira nome, e-mail e telefone. Não informe CPF, RG ou endereço completo neste arquivo.}
 
 \section*{Objetivo Profissional}
-\dica{use o nome exato do cargo, um só. Evite frases genéricas como "busco novos desafios".}
+\dica{use o cargo igual ao do anúncio, para bater com a busca do recrutador.}
 Desenvolvedora Back-end Júnior\par
 
 \section*{Resumo das Qualificações}
@@ -59,8 +62,14 @@ Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 
 \cargo{Tecnólogo em Análise e Desenvolvimento de Sistemas | Faculdade Exemplo}
 02/2024 - 07/2026 | Concluído\par
 
+\section*{Idiomas}
+\dica{seja honesto quanto ao nível, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário, leitura técnica
+\end{itemize}
+
 \section*{Histórico Profissional}
-\dica{comece cada item com um verbo, cite a ferramenta e feche com um resultado. Sem número? Diga quem usou ou o que melhorou. Nunca invente.}
+\dica{repita aqui, sem exagero, as palavras-chave da sua função. Comece cada item com um verbo e feche com um resultado verdadeiro.}
 \cargo{Estagiária de Desenvolvimento de Software | Empresa Fictícia Ltda.}
 03/2025 - 03/2026 | Rio de Janeiro, RJ\par
 \begin{itemize}
@@ -87,15 +96,9 @@ Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 
 \end{itemize}
 
 \section*{Cursos e Certificações}
-\dica{coloque nome, instituição e ano. Prefira os que têm relação com a vaga.}
+\dica{no site, certificados e trabalho voluntário vão em Informações complementares.}
 \begin{itemize}
   \item Curso de Fundamentos de Banco de Dados, Escola Exemplo, 2025
-\end{itemize}
-
-\section*{Idiomas}
-\dica{seja honesto quanto ao nível, pois ele pode ser testado na entrevista.}
-\begin{itemize}
-  \item Português: nativo | Inglês: intermediário, leitura técnica
 \end{itemize}
 
 \end{document}

@@ -1,7 +1,7 @@
 % Currículo para InHire (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - Não encontramos regras públicas para candidatos.
-% - Este modelo segue boas práticas gerais.
+% - A triagem pode avaliar currículo, respostas do formulário e pretensão salarial, com pesos definidos pela empresa.
+% - Responda ao formulário com o mesmo cuidado do currículo.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para InHire (dados fictícios).} Não encontramos regras públicas para candidatos. Este modelo segue boas práticas gerais.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para InHire (dados fictícios).} A triagem pode avaliar currículo, respostas do formulário e pretensão salarial, com pesos definidos pela empresa. Responda ao formulário com o mesmo cuidado do currículo.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
@@ -60,7 +63,7 @@ Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 
 \end{itemize}
 
 \section*{Experiência Profissional}
-\dica{comece cada item com um verbo, cite a ferramenta e feche com um resultado. Sem número? Diga quem usou ou o que melhorou. Nunca invente.}
+\dica{a empresa é orientada a usar critérios objetivos, como anos de experiência. Deixe explícitos o período, as tecnologias e os resultados.}
 \cargo{Estagiária de Desenvolvimento de Software | Empresa Fictícia Ltda.}
 03/2025 - 03/2026 | Rio de Janeiro, RJ\par
 \begin{itemize}

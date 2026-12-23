@@ -1,7 +1,7 @@
 % Currículo para Gupy (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - A ordenação usa os campos Experiência e Habilidades do perfil, por isso os projetos ficam dentro de Experiência.
-% - Depois de importar o PDF, confira campo a campo no site.
+% - Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna. Habilidades e idiomas entram quando a empresa personaliza.
+% - Prefira DOCX e confira campo a campo depois de importar.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Gupy (dados fictícios).} A ordenação usa os campos Experiência e Habilidades do perfil, por isso os projetos ficam dentro de Experiência. Depois de importar o PDF, confira campo a campo no site.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para Gupy (dados fictícios).} Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna. Habilidades e idiomas entram quando a empresa personaliza. Prefira DOCX e confira campo a campo depois de importar.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
@@ -51,38 +54,38 @@ linkedin.com/in/marina-exemplo | github.com/marina-exemplo\par
 Desenvolvedora back-end com um ano de estágio em Python e APIs REST. Reduzi de 3 horas para 20 minutos a geração de um relatório semanal. Busco vaga de Desenvolvedora Back-end Júnior.\par
 
 \section*{Experiência}
-\dica{na Gupy, este é um dos dois campos usados na ordenação. Cadastre os projetos aqui também, sempre identificados como projeto, sem apresentá-los como emprego.}
-\cargo{Estagiária de Desenvolvimento de Software | Empresa Fictícia Ltda.}
-03/2025 - 03/2026 | Rio de Janeiro, RJ\par
+\dica{projetos acadêmicos, voluntários e próprios também entram aqui, identificados como projeto. Coloque mês e ano ao lado do título e não repita datas na descrição.}
+\cargo{Estagiária de Desenvolvimento de Software | 03/2025 - 03/2026}
+Empresa Fictícia Ltda. | Rio de Janeiro, RJ\par
 \begin{itemize}
   \item Desenvolvi API REST em Python e Flask para cadastro de clientes, usada por 15 pessoas.
   \item Automatizei o relatório semanal de vendas, reduzindo o tempo de 3 horas para 20 minutos.
 \end{itemize}
-\cargo{Agenda de Consultas | Projeto acadêmico}
-08/2025 - 12/2025 | github.com/marina-exemplo/agenda\par
+\cargo{Projeto acadêmico: Agenda de Consultas | 08/2025 - 12/2025}
+github.com/marina-exemplo/agenda\par
 \begin{itemize}
   \item Criei o back-end em Node.js e MySQL, com 12 rotas e autenticação de usuários.
   \item Escrevi 30 testes automatizados e a documentação da API.
 \end{itemize}
 
+\section*{Formação Acadêmica}
+\dica{conta na ordenação padrão. Preencha nível, curso, instituição e datas no perfil.}
+\cargo{Tecnólogo em Análise e Desenvolvimento de Sistemas | Faculdade Exemplo}
+02/2024 - 07/2026 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{também conta na ordenação padrão. Cadastre no perfil os cursos ligados à vaga.}
+\begin{itemize}
+  \item Curso de Fundamentos de Banco de Dados, Escola Exemplo, 2025
+\end{itemize}
+
 \section*{Habilidades}
-\dica{o outro campo usado na ordenação. No site, cadastre as habilidades uma a uma, com a grafia da vaga.}
+\dica{no site, cadastre uma a uma, até 30, entre técnicas e comportamentais, com a grafia da vaga.}
 \begin{itemize}
   \item Linguagens: Python, JavaScript, SQL
   \item Back-end: Flask, Node.js, APIs REST
   \item Bancos de dados: MySQL, PostgreSQL
   \item Ferramentas: Git, GitHub, Docker, Linux
-\end{itemize}
-
-\section*{Formação Acadêmica}
-\dica{escreva o nome completo do curso, a instituição e a situação: em andamento, concluído ou previsão.}
-\cargo{Tecnólogo em Análise e Desenvolvimento de Sistemas | Faculdade Exemplo}
-02/2024 - 07/2026 | Concluído\par
-
-\section*{Cursos e Certificações}
-\dica{coloque nome, instituição e ano. Prefira os que têm relação com a vaga.}
-\begin{itemize}
-  \item Curso de Fundamentos de Banco de Dados, Escola Exemplo, 2025
 \end{itemize}
 
 \section*{Idiomas}

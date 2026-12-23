@@ -1,7 +1,7 @@
 % Currículo para SmartRecruiters (EXEMPLO COM DADOS FICTÍCIOS)
 % Compile com pdfLaTeX, padrão do Overleaf.
-% - Use apenas abreviações conhecidas e explique as demais na primeira vez.
-% - Revise a ortografia antes de enviar.
+% - Prefira DOCX, com até 2 MB e seu nome no nome do arquivo.
+% - Use títulos de seção simples, cargos comuns e só abreviações conhecidas.
 
 \documentclass[11pt,a4paper]{article}
 % --- Mantém o texto legível por máquina: não remova ---
@@ -11,6 +11,9 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
 % --- Layout ---
 \usepackage[brazilian]{babel}
 \usepackage[hmargin=1.8cm,vmargin=1.1cm]{geometry}
@@ -38,7 +41,7 @@
 \hypersetup{pdftitle={Currículo - Marina Exemplo da Silva},pdfauthor={Marina Exemplo da Silva}}
 
 \begin{document}
-\ifdicas{\small\color{blue!60!black}\textbf{Modelo para SmartRecruiters (dados fictícios).} Use apenas abreviações conhecidas e explique as demais na primeira vez. Revise a ortografia antes de enviar.\par}\vspace{4pt}\fi
+\ifdicas{\small\color{blue!60!black}\textbf{Modelo para SmartRecruiters (dados fictícios).} Prefira DOCX, com até 2 MB e seu nome no nome do arquivo. Use títulos de seção simples, cargos comuns e só abreviações conhecidas.\par}\vspace{4pt}\fi
 
 {\LARGE\bfseries Marina Exemplo da Silva\par}
 {\large Desenvolvedora Back-end Júnior\par}
