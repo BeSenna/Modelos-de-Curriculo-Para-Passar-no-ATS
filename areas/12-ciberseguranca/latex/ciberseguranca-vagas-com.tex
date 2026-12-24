@@ -1,0 +1,122 @@
+% Currículo de Cibersegurança para Vagas.com (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Roteiro na ordem do formulário do site, para copiar campo a campo.
+% - O site também pede áreas de interesse, pretensão salarial, região e último salário.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Cibersegurança para Vagas.com, com dados fictícios.} Roteiro na ordem do formulário do site, para copiar campo a campo. O site também pede áreas de interesse, pretensão salarial, região e último salário.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries André Exemplo Lacerda\par}
+{\large Analista de Segurança da Informação\par}
+São Paulo, SP | (11) 90000-0000 | andre.exemplo@example.com\par
+linkedin.com/in/andre-exemplo | github.com/andre-exemplo\par
+\dica{Cibersegurança: GitHub e perfis de laboratório ajudam. Não há conselho profissional para a ocupação.}
+
+\section*{Objetivo Profissional}
+\regra{Vagas.com: use o cargo igual ao do anúncio, para bater com a busca do recrutador.}
+Analista de Segurança da Informação\par
+
+\section*{Resumo Profissional}
+\dica{Cibersegurança: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+\regra{Vagas.com: inclua as palavras-chave da função.}
+Analista de segurança da informação com três anos de experiência em gestão de vulnerabilidades, monitoramento e resposta a incidentes. Reduzi de 4 horas para 50 minutos o tempo médio de resposta. Busco vaga de Analista de Segurança da Informação.\par
+
+\section*{Formação Acadêmica}
+\dica{Cibersegurança: curso técnico, tecnólogo e graduação contam. Informe a situação.}
+\regra{Vagas.com: o site reúne aqui a formação acadêmica e a complementar.}
+\cargo{Tecnólogo em Segurança da Informação | Faculdade Exemplo}
+02/2020 - 12/2022 | Concluído\par
+
+\section*{Idiomas}
+\dica{Cibersegurança: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\section*{Histórico Profissional}
+\dica{Cibersegurança: mostre volume, tempo de resposta e redução de risco. Nunca cite falhas, clientes ou incidentes que possam ser identificados.}
+\regra{Vagas.com: para cada cargo, descreva atribuições e resultados, com as palavras-chave da função.}
+\cargo{Analista de Segurança da Informação | Segurança Fictícia Ltda.}
+05/2024 - Atual | São Paulo, SP\par
+\begin{itemize}
+  \item Monitoro alertas de 2 mil dispositivos em Centro de Operações de Segurança (SOC).
+  \item Reduzi de 4 horas para 50 minutos o tempo médio de resposta com roteiros padronizados.
+\end{itemize}
+\cargo{Assistente de Segurança da Informação | Banco Exemplo S.A.}
+03/2023 - 04/2024 | São Paulo, SP\par
+\begin{itemize}
+  \item Acompanhei a correção de 300 vulnerabilidades com cinco equipes técnicas.
+  \item Organizei campanha de conscientização que reduziu cliques em mensagens falsas de 18\% para 6\%.
+\end{itemize}
+
+\section*{Projetos}
+\dica{Cibersegurança: só mostre testes feitos em ambiente próprio ou com autorização por escrito.}
+\regra{Vagas.com: sem campo próprio na lista do site. Leve este conteúdo para o resumo ou o histórico.}
+\cargo{Laboratório de Detecção de Ameaças | Projeto pessoal}
+02/2025 - 06/2025 | github.com/andre-exemplo/laboratorio\par
+\begin{itemize}
+  \item Montei ambiente próprio com Wazuh e escrevi 20 regras de detecção documentadas.
+\end{itemize}
+
+\section*{Conhecimentos Técnicos}
+\dica{Cibersegurança: separe operação, ferramentas, normas e linguagens. Escreva por extenso as siglas menos comuns.}
+\regra{Vagas.com: sem campo próprio na lista do site. Distribua estas palavras no resumo e no histórico.}
+\begin{itemize}
+  \item Operação: monitoramento, resposta a incidentes, gestão de vulnerabilidades
+  \item Ferramentas: Wazuh, Splunk, Nessus, Wireshark, Burp Suite
+  \item Normas e referências: ISO 27001, NIST, OWASP, Lei Geral de Proteção de Dados (LGPD)
+  \item Linguagens: Python, Bash, PowerShell
+\end{itemize}
+
+\section*{Informações Complementares}
+\dica{Cibersegurança: a CompTIA Security+ vale três anos. Informe a validade e nunca liste certificação vencida como ativa.}
+\regra{Vagas.com: certificados e trabalho voluntário vão neste campo.}
+\begin{itemize}
+  \item CompTIA Security+, 2025, válida até 2028
+\end{itemize}
+
+\end{document}

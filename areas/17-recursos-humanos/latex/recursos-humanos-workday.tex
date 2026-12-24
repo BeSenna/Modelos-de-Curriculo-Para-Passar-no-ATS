@@ -1,0 +1,129 @@
+% Currículo de Recursos Humanos para Workday (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Imagens pioram a leitura.
+% - Um dado por linha facilita conferir o formulário.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Recursos Humanos para Workday, com dados fictícios.} Imagens pioram a leitura. Um dado por linha facilita conferir o formulário.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Fernanda Exemplo Pires\par}
+{\large Analista de Recursos Humanos\par}
+Curitiba, PR | (41) 90000-0000 | fernanda.exemplo@example.com\par
+linkedin.com/in/fernanda-exemplo\par
+\dica{Recursos Humanos: tem registro no CRA ou no CRP? Informe. A exigência do CRA para analistas de RH é discutida na Justiça.}
+
+\section*{Resumo Profissional}
+\dica{Recursos Humanos: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Analista de Recursos Humanos (RH) com quatro anos de experiência em seleção, integração e rotinas de pessoal. Reduzi de 45 para 28 dias o prazo médio de contratação. Busco vaga de Analista de Recursos Humanos.\par
+
+\section*{Experiência Profissional}
+\dica{Recursos Humanos: informe vagas por mês, prazo de contratação, rotatividade ou número de pessoas atendidas. Não exponha dados de candidatos ou empregados.}
+\regra{Workday: o preenchimento automático varia com o formato e a ordem das palavras. Confira cada campo e mantenha um só padrão de data.}
+\vspace{3pt}
+Cargo: Analista de Recursos Humanos\par
+Empresa: Indústria Fictícia Ltda.\par
+Local: Curitiba, PR\par
+Início: 03/2024\par
+Término: Atual\par
+Atividades:\par
+\begin{itemize}
+  \item Conduzo em média 12 processos seletivos por mês, do alinhamento da vaga à admissão.
+  \item Reduzi de 45 para 28 dias o prazo médio de contratação com triagem padronizada.
+\end{itemize}
+\vspace{3pt}
+Cargo: Assistente de Recursos Humanos\par
+Empresa: Serviços Exemplo S.A.\par
+Local: São José dos Pinhais, PR\par
+Início: 01/2022\par
+Término: 02/2024\par
+Atividades:\par
+\begin{itemize}
+  \item Organizei a integração de 150 novos empregados.
+  \item Controlei benefícios, férias e documentos de 320 pessoas.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Recursos Humanos: Gestão de Recursos Humanos, Administração e Psicologia são comuns na área. Informe a situação.}
+\vspace{3pt}
+Instituição: Faculdade Exemplo\par
+Curso: Gestão de Recursos Humanos\par
+Grau: Tecnólogo\par
+Início: 02/2020\par
+Conclusão: 12/2021\par
+
+\section*{Habilidades}
+\dica{Recursos Humanos: só cite testes psicológicos se você for psicólogo: o uso é privativo da profissão.}
+\regra{Workday: este campo não é preenchido automaticamente. Copie daqui para o formulário.}
+\begin{itemize}
+  \item Seleção: divulgação de vagas, triagem, entrevista por competências
+  \item Desenvolvimento: treinamento, integração, pesquisa de clima, avaliação de desempenho
+  \item Rotinas: benefícios, admissão, folha de ponto, eSocial
+  \item Ferramentas: Gupy, TOTVS RM, Excel, Power BI
+\end{itemize}
+
+\section*{Projetos}
+\dica{Recursos Humanos: diga o problema, a ação e a mudança no indicador.}
+\cargo{Programa de Integração | Projeto interno}
+05/2025 - 09/2025 | Curitiba, PR\par
+\begin{itemize}
+  \item Criei roteiro de 30 dias para novos empregados e reduzi as saídas no período de experiência de 18\% para 11\%.
+\end{itemize}
+
+\section*{Cursos e Certificações}
+\dica{Recursos Humanos: cursos de seleção, legislação trabalhista e análise de dados têm mais peso.}
+\begin{itemize}
+  \item Curso de Entrevista por Competências, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Recursos Humanos: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\regra{Workday: este campo não é preenchido automaticamente. Informe no formulário.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,114 @@
+% Currículo de Engenharia de Produção para SmartRecruiters (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Prefira DOCX, com até 2 MB e seu nome no nome do arquivo.
+% - Use títulos de seção simples e cargos comuns.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Engenharia de Produção para SmartRecruiters, com dados fictícios.} Prefira DOCX, com até 2 MB e seu nome no nome do arquivo. Use títulos de seção simples e cargos comuns.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Gustavo Exemplo Teixeira\par}
+{\large Engenheiro de Produção\par}
+Joinville, SC | (47) 90000-0000 | gustavo.exemplo@example.com\par
+CREA-SC 000000 | linkedin.com/in/gustavo-exemplo\par
+\dica{Engenharia de Produção: informe o registro no Crea com o estado. Se quiser, inclua o Registro Nacional (RNP). O número acima é fictício.}
+
+\section*{Resumo Profissional}
+\dica{Engenharia de Produção: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Engenheiro de produção com cinco anos de experiência em melhoria contínua e planejamento industrial. Aumentei em 14\% a produtividade de uma linha de montagem. Busco vaga de Engenheiro de Produção.\par
+
+\section*{Habilidades}
+\dica{Engenharia de Produção: escreva por extenso os métodos e indicadores, com a sigla entre parênteses.}
+\regra{SmartRecruiters: use só abreviações conhecidas. Escreva as demais por extenso na primeira vez.}
+\begin{itemize}
+  \item Métodos: Lean Manufacturing, Seis Sigma, mapeamento de fluxo de valor, cronoanálise
+  \item Planejamento: programação e controle da produção, capacidade, estoques
+  \item Ferramentas: Excel avançado, Power BI, SAP, Minitab
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Engenharia de Produção: mostre o indicador antes e depois: produtividade, refugo, tempo de troca, estoque ou custo.}
+\regra{SmartRecruiters: a plataforma recomenda datas completas, com dia, mês e ano. Consulte sua carteira de trabalho e mantenha a ordem cronológica, da mais recente à mais antiga.}
+\cargo{Engenheiro de Produção | Indústria Fictícia Ltda.}
+01/03/2023 - Atual | Joinville, SC\par
+\begin{itemize}
+  \item Coordeno a melhoria contínua de três linhas de montagem com 60 operadores.
+  \item Aumentei em 14\% a produtividade de uma linha com balanceamento de postos de trabalho.
+\end{itemize}
+\cargo{Engenheiro de Produção Júnior | Metalúrgica Exemplo S.A.}
+01/01/2021 - 28/02/2023 | Jaraguá do Sul, SC\par
+\begin{itemize}
+  \item Implantei painel de Eficiência Global dos Equipamentos (OEE) em 12 máquinas.
+  \item Reduzi o tempo de troca de ferramentas de 50 para 30 minutos.
+\end{itemize}
+
+\section*{Projetos}
+\dica{Engenharia de Produção: descreva problema, método usado, sua função na equipe e resultado.}
+\cargo{Redução de Refugo na Usinagem | Projeto de melhoria}
+01/04/2024 - 30/09/2024 | Joinville, SC\par
+\begin{itemize}
+  \item Liderei equipe de cinco pessoas e reduzi o refugo de 6\% para 3,5\% com análise de causa raiz.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Engenharia de Produção: graduação, especialização e situação de cada curso.}
+\regra{SmartRecruiters: use datas completas também aqui. Consulte seu diploma ou histórico escolar.}
+\cargo{Bacharelado em Engenharia de Produção | Universidade Exemplo}
+01/02/2016 - 31/12/2020 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Engenharia de Produção: em Lean Seis Sigma, informe o nível (Yellow, Green ou Black Belt) e a instituição.}
+\begin{itemize}
+  \item Green Belt em Lean Seis Sigma, Escola Exemplo, 2023
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Engenharia de Produção: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\end{document}

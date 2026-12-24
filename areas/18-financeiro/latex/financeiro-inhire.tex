@@ -1,0 +1,104 @@
+% Currículo de Financeiro para InHire (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - A triagem pode avaliar currículo, respostas do formulário, pretensão salarial e distância.
+% - Responda ao formulário com o mesmo cuidado do currículo.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Financeiro para InHire, com dados fictícios.} A triagem pode avaliar currículo, respostas do formulário, pretensão salarial e distância. Responda ao formulário com o mesmo cuidado do currículo.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Thiago Exemplo Moraes\par}
+{\large Analista Financeiro\par}
+Campinas, SP | (19) 90000-0000 | thiago.exemplo@example.com\par
+CRA-SP 00.000 | linkedin.com/in/thiago-exemplo\par
+\dica{Financeiro: tem registro no CRA? Informe. A exigência para analista financeiro depende das atribuições do cargo, e há decisões judiciais nos dois sentidos. O número acima é fictício.}
+\regra{InHire: informe cidade e estado: a empresa pode incluir a distância entre os critérios.}
+
+\section*{Resumo Profissional}
+\dica{Financeiro: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Analista financeiro com quatro anos de experiência em fluxo de caixa, contas a pagar e indicadores. Reduzi a inadimplência de 8\% para 5\% em um ano. Busco vaga de Analista Financeiro.\par
+
+\section*{Habilidades}
+\dica{Financeiro: separe conhecimentos financeiros de sistemas.}
+\begin{itemize}
+  \item Finanças: fluxo de caixa, conciliação bancária, contas a pagar e a receber, orçamento
+  \item Sistemas: SAP, Excel avançado, Power BI
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Financeiro: cite processo, volume, sistema e resultado. Prefira percentuais a valores sigilosos.}
+\regra{InHire: a empresa é orientada a usar critérios objetivos, como anos de experiência. Deixe claros o período, as ferramentas e os resultados.}
+\cargo{Analista Financeiro | Indústria Fictícia Ltda.}
+02/2024 - Atual | Campinas, SP\par
+\begin{itemize}
+  \item Elaboro o fluxo de caixa diário e a previsão de 12 meses.
+  \item Reduzi a inadimplência de 8\% para 5\% em um ano com nova régua de cobrança.
+\end{itemize}
+\cargo{Assistente Financeiro | Comércio Exemplo S.A.}
+01/2022 - 01/2024 | Campinas, SP\par
+\begin{itemize}
+  \item Processei cerca de 600 pagamentos por mês, com conciliação bancária diária.
+  \item Automatizei relatório semanal em Excel, economizando quatro horas por semana.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Financeiro: curso, instituição e situação.}
+\cargo{Bacharelado em Administração | Universidade Exemplo}
+02/2018 - 12/2021 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Financeiro: inclua certificações do setor, com ano e validade.}
+\begin{itemize}
+  \item Curso de Análise Financeira, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Financeiro: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\end{document}

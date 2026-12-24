@@ -1,0 +1,122 @@
+% Currículo de Infraestrutura de TI para Vagas.com (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Roteiro na ordem do formulário do site, para copiar campo a campo.
+% - O site também pede áreas de interesse, pretensão salarial, região e último salário.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Infraestrutura de TI para Vagas.com, com dados fictícios.} Roteiro na ordem do formulário do site, para copiar campo a campo. O site também pede áreas de interesse, pretensão salarial, região e último salário.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Vanessa Exemplo Cardoso\par}
+{\large Analista de Infraestrutura de TI\par}
+Brasília, DF | (61) 90000-0000 | vanessa.exemplo@example.com\par
+linkedin.com/in/vanessa-exemplo | github.com/vanessa-exemplo\par
+\dica{Infraestrutura de TI: inclua GitHub se tiver scripts ou automações para mostrar. Não há conselho profissional para a ocupação.}
+
+\section*{Objetivo Profissional}
+\regra{Vagas.com: use o cargo igual ao do anúncio, para bater com a busca do recrutador.}
+Analista de Infraestrutura de Tecnologia da Informação (TI)\par
+
+\section*{Resumo Profissional}
+\dica{Infraestrutura de TI: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+\regra{Vagas.com: inclua as palavras-chave da função.}
+Analista de infraestrutura com cinco anos de experiência em servidores, redes e nuvem. Mantive 99,9\% de disponibilidade em ambiente com 120 servidores. Busco vaga de Analista de Infraestrutura de Tecnologia da Informação (TI).\par
+
+\section*{Formação Acadêmica}
+\dica{Infraestrutura de TI: curso técnico, tecnólogo e graduação contam. Informe a situação.}
+\regra{Vagas.com: o site reúne aqui a formação acadêmica e a complementar.}
+\cargo{Tecnólogo em Redes de Computadores | Faculdade Exemplo}
+02/2018 - 12/2020 | Concluído\par
+
+\section*{Idiomas}
+\dica{Infraestrutura de TI: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\section*{Histórico Profissional}
+\dica{Infraestrutura de TI: informe quantidade de servidores ou filiais, disponibilidade, custo e tempo de recuperação.}
+\regra{Vagas.com: para cada cargo, descreva atribuições e resultados, com as palavras-chave da função.}
+\cargo{Analista de Infraestrutura de TI | Data Center Fictício Ltda.}
+02/2024 - Atual | Brasília, DF\par
+\begin{itemize}
+  \item Administro 120 servidores Linux e Windows, com disponibilidade de 99,9\%.
+  \item Automatizei a criação de servidores com Ansible e Terraform, reduzindo o prazo de dois dias para uma hora.
+\end{itemize}
+\cargo{Administradora de Redes | Telecom Exemplo S.A.}
+03/2021 - 01/2024 | Taguatinga, DF\par
+\begin{itemize}
+  \item Configurei roteadores, switches e firewalls em 18 filiais.
+  \item Implantei monitoramento com Zabbix e reduzi em 40\% o tempo de resposta a falhas.
+\end{itemize}
+
+\section*{Projetos}
+\dica{Infraestrutura de TI: descreva ambiente, ferramenta e resultado. Não divulgue endereços, topologia ou nomes de servidores.}
+\regra{Vagas.com: sem campo próprio na lista do site. Leve este conteúdo para o resumo ou o histórico.}
+\cargo{Migração para a Nuvem | Projeto de infraestrutura}
+05/2025 - 11/2025 | Brasília, DF\par
+\begin{itemize}
+  \item Migrei 35 servidores para a Amazon Web Services (AWS), com redução de 22\% no custo mensal.
+\end{itemize}
+
+\section*{Conhecimentos Técnicos}
+\dica{Infraestrutura de TI: separe servidores, redes, nuvem e monitoramento, com o nome usado na vaga.}
+\regra{Vagas.com: sem campo próprio na lista do site. Distribua estas palavras no resumo e no histórico.}
+\begin{itemize}
+  \item Servidores: Linux, Windows Server, VMware, Active Directory
+  \item Redes: roteamento, switches, firewall, rede privada virtual (VPN)
+  \item Nuvem e automação: AWS, Docker, Terraform, Ansible
+  \item Monitoramento e cópias de segurança: Zabbix, Grafana, Veeam
+\end{itemize}
+
+\section*{Informações Complementares}
+\dica{Infraestrutura de TI: muitas certificações vencem. Informe o ano e a validade.}
+\regra{Vagas.com: certificados e trabalho voluntário vão neste campo.}
+\begin{itemize}
+  \item Cisco Certified Network Associate (CCNA), 2025, válida até 2028
+\end{itemize}
+
+\end{document}

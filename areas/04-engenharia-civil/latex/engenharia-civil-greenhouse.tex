@@ -1,0 +1,113 @@
+% Currículo de Engenharia Civil para Greenhouse (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - O leitor não processa arquivos acima de 2,5 MB.
+% - Evite colunas, tabelas e imagens. O leitor pode falhar com dados fictícios: não teste com este exemplo sem editar.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Engenharia Civil para Greenhouse, com dados fictícios.} O leitor não processa arquivos acima de 2,5 MB. Evite colunas, tabelas e imagens. O leitor pode falhar com dados fictícios: não teste com este exemplo sem editar.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Juliana Exemplo Prado\par}
+{\large Engenheira Civil\par}
+Belo Horizonte, MG | (31) 90000-0000 | juliana.exemplo@example.com\par
+CREA-MG 000000 | linkedin.com/in/juliana-exemplo\par
+\dica{Engenharia Civil: informe o registro no Crea com o estado. Se quiser, inclua o Registro Nacional (RNP). O número acima é fictício.}
+\regra{Greenhouse: nome e contatos ficam no corpo da página, nunca em cabeçalho, rodapé ou caixa de texto.}
+
+\section*{Resumo Profissional}
+\dica{Engenharia Civil: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Engenheira civil com cinco anos de experiência em obras residenciais e comerciais. Entreguei edifício de 12 pavimentos dentro do prazo. Busco vaga de Engenheira Civil de Obras.\par
+
+\section*{Habilidades}
+\dica{Engenharia Civil: separe por softwares, técnicas e normas que você aplica.}
+\begin{itemize}
+  \item Softwares: AutoCAD, Revit, MS Project, Excel
+  \item Técnicas: planejamento de obra, orçamento, medição, controle de qualidade
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Engenharia Civil: informe tipo de obra, área construída, equipe, prazo e custo, se puder divulgar.}
+\regra{Greenhouse: escreva o cargo por extenso (Engenheira Civil Júnior, não Eng. Civil Jr.) e a empresa com identificador, como Ltda. ou S.A., quando existir.}
+\cargo{Engenheira Civil de Obras | Construtora Fictícia Ltda.}
+06/2023 - Atual | Belo Horizonte, MG\par
+\begin{itemize}
+  \item Coordeno equipe de 45 pessoas em obra residencial de 8.000 metros quadrados.
+  \item Reduzi em 12\% o desperdício de concreto com novo controle de recebimento.
+\end{itemize}
+\cargo{Engenheira Civil Júnior | Engenharia Exemplo S.A.}
+01/2021 - 05/2023 | Contagem, MG\par
+\begin{itemize}
+  \item Elaborei orçamentos e cronogramas de seis obras comerciais.
+  \item Fiz o controle de medições de 10 empresas contratadas.
+\end{itemize}
+
+\section*{Principais Obras}
+\dica{Engenharia Civil: liste só obras com participação comprovável por ART ou Certidão de Acervo Técnico (CAT).}
+\cargo{Edifício Residencial Exemplo | Obra de 12 pavimentos}
+06/2023 - 10/2025 | Belo Horizonte, MG\par
+\begin{itemize}
+  \item Responsável pelo planejamento e pela execução da estrutura, com Anotação de Responsabilidade Técnica (ART) registrada.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Engenharia Civil: graduação, especialização e situação de cada curso.}
+\regra{Greenhouse: mantenha o mesmo padrão de data e de título em todas as seções.}
+\cargo{Bacharelado em Engenharia Civil | Universidade Exemplo}
+02/2016 - 12/2020 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Engenharia Civil: informe o ano e a carga horária quando forem relevantes.}
+\begin{itemize}
+  \item Curso de Gestão de Obras, Escola Exemplo, 2024
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Engenharia Civil: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\end{document}

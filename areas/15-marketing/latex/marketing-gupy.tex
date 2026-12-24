@@ -1,0 +1,113 @@
+% Currículo de Marketing para Gupy (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - A empresa lê o cadastro, não o arquivo. O envio do arquivo só aparece no primeiro preenchimento: prefira DOCX e confira campo a campo. Já tem cadastro? Copie deste modelo para "Meu currículo", bloco por bloco.
+% - Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Marketing para Gupy, com dados fictícios.} A empresa lê o cadastro, não o arquivo. O envio do arquivo só aparece no primeiro preenchimento: prefira DOCX e confira campo a campo. Já tem cadastro? Copie deste modelo para ``Meu currículo'', bloco por bloco. Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Bruno Exemplo Azevedo\par}
+{\large Analista de Marketing\par}
+São Paulo, SP | (11) 90000-0000 | bruno.exemplo@example.com\par
+linkedin.com/in/bruno-exemplo | Portfólio: portfolio.example.com/bruno\par
+\dica{Marketing: inclua portfólio e teste o link. Não há conselho profissional para a área.}
+
+\section*{Resumo Profissional}
+\dica{Marketing: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Analista de marketing com quatro anos de experiência em campanhas digitais e análise de resultados. Reduzi em 28\% o custo por contato comercial. Busco vaga de Analista de Marketing.\par
+
+\section*{Experiência}
+\dica{Marketing: informe canal, verba, período e resultado. Use percentuais quando os valores forem sigilosos.}
+\regra{Gupy: coloque mês e ano ao lado do cargo e não use datas no resumo nem nas descrições. Projetos também entram aqui, identificados como projeto, com a instituição, a cidade ou o link na linha de baixo. Durou menos de um mês? Repita o mês no início e no fim.}
+\cargo{Analista de Marketing | 04/2024 - Atual}
+Varejo Fictício Ltda. | São Paulo, SP\par
+\begin{itemize}
+  \item Planejo campanhas em Google Ads e Meta Ads, com verba mensal de R\$ 40 mil.
+  \item Reduzi em 28\% o custo por contato comercial em 10 meses, com testes de anúncios e públicos.
+\end{itemize}
+\cargo{Assistente de Marketing | 02/2022 - 03/2024}
+Agência Exemplo S.A. | São Paulo, SP\par
+\begin{itemize}
+  \item Produzi calendário de conteúdo para seis clientes, com 60 publicações por mês.
+  \item Aumentei a taxa de abertura de e-mails de 17\% para 26\% com segmentação da base.
+\end{itemize}
+\cargo{Projeto: Lançamento de Loja Virtual | 08/2025 - 11/2025}
+Campanha digital | portfolio.example.com/loja\par
+\begin{itemize}
+  \item Coordenei anúncios, e-mail e redes sociais: 1.200 pedidos no primeiro mês.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Marketing: curso, instituição e situação. Comunicação, Publicidade e Administração também são comuns na área.}
+\regra{Gupy: conta na ordenação padrão. Preencha nível, curso, instituição e datas no perfil.}
+\cargo{Tecnólogo em Marketing | 02/2020 - 12/2021}
+Faculdade Exemplo | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Marketing: certificações de ferramentas costumam vencer. Informe o ano e confira a validade.}
+\regra{Gupy: conta na ordenação padrão. Cadastre no perfil os cursos ligados à vaga.}
+\begin{itemize}
+  \item Certificação de Pesquisa do Google Ads, 2026
+\end{itemize}
+
+\section*{Habilidades}
+\dica{Marketing: separe canais, análise e ferramentas, com o nome usado na vaga.}
+\regra{Gupy: cadastre uma a uma no site, até 30. Contam quando a empresa personaliza a ordenação.}
+\begin{itemize}
+  \item Canais: mídia paga, redes sociais, e-mail, otimização para buscadores (SEO)
+  \item Análise: Google Analytics 4, Looker Studio, Excel, testes A/B
+  \item Ferramentas: Google Ads, Meta Ads, RD Station, Canva
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Marketing: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\regra{Gupy: conta quando a empresa personaliza a ordenação.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,113 @@
+% Currículo de Engenharia de Software para Gupy (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - A empresa lê o cadastro, não o arquivo. O envio do arquivo só aparece no primeiro preenchimento: prefira DOCX e confira campo a campo. Já tem cadastro? Copie deste modelo para "Meu currículo", bloco por bloco.
+% - Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Engenharia de Software para Gupy, com dados fictícios.} A empresa lê o cadastro, não o arquivo. O envio do arquivo só aparece no primeiro preenchimento: prefira DOCX e confira campo a campo. Já tem cadastro? Copie deste modelo para ``Meu currículo'', bloco por bloco. Na ordenação padrão contam experiência, formação, cursos e certificados, distância, indicação e candidatura interna.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Isabela Exemplo Freitas\par}
+{\large Engenheira de Software\par}
+São José dos Campos, SP | (12) 90000-0000 | isabela.exemplo@example.com\par
+CREA-SP 000000 | linkedin.com/in/isabela-exemplo | github.com/isabela-exemplo\par
+\dica{Engenharia de Software: o Confea tem título de engenheiro de software. Se você tem registro no Crea, informe. O número acima é fictício.}
+
+\section*{Resumo Profissional}
+\dica{Engenharia de Software: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Engenheira de software com cinco anos de experiência em desenvolvimento e arquitetura de sistemas. Reduzi de 900 para 250 milissegundos o tempo de resposta de um serviço crítico. Busco vaga de Engenheira de Software Pleno.\par
+
+\section*{Experiência}
+\dica{Engenharia de Software: mostre decisões de arquitetura, escala do sistema e ganho em desempenho, qualidade ou custo.}
+\regra{Gupy: coloque mês e ano ao lado do cargo e não use datas no resumo nem nas descrições. Projetos também entram aqui, identificados como projeto, com a instituição, a cidade ou o link na linha de baixo. Durou menos de um mês? Repita o mês no início e no fim.}
+\cargo{Engenheira de Software Pleno | 03/2023 - Atual}
+Tecnologia Fictícia Ltda. | São José dos Campos, SP\par
+\begin{itemize}
+  \item Defino a arquitetura de oito microsserviços em Java e Spring Boot, usados por 200 mil clientes.
+  \item Reduzi de 900 para 250 milissegundos o tempo de resposta com cache e revisão de consultas.
+\end{itemize}
+\cargo{Engenheira de Software Júnior | 01/2021 - 02/2023}
+Sistemas Exemplo S.A. | Taubaté, SP\par
+\begin{itemize}
+  \item Implementei testes automatizados que elevaram a cobertura de 35\% para 80\%.
+  \item Documentei requisitos e contratos de interfaces de programação (APIs) de cinco sistemas.
+\end{itemize}
+\cargo{Projeto de arquitetura: Migração para Microsserviços | 05/2024 - 12/2024}
+São José dos Campos, SP\par
+\begin{itemize}
+  \item Planejei a divisão de sistema monolítico em oito serviços, sem interrupção para os clientes.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Engenharia de Software: escreva o nome exato do curso: ele define o título que o Crea pode atribuir.}
+\regra{Gupy: conta na ordenação padrão. Preencha nível, curso, instituição e datas no perfil.}
+\cargo{Bacharelado em Engenharia de Software | 02/2017 - 12/2020}
+Universidade Exemplo | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Engenharia de Software: informe o ano e a validade de cada certificação.}
+\regra{Gupy: conta na ordenação padrão. Cadastre no perfil os cursos ligados à vaga.}
+\begin{itemize}
+  \item AWS Certified Developer - Associate, 2025, válida até 2028
+\end{itemize}
+
+\section*{Habilidades}
+\dica{Engenharia de Software: separe engenharia, tecnologias e processos, com a grafia da vaga.}
+\regra{Gupy: cadastre uma a uma no site, até 30. Contam quando a empresa personaliza a ordenação.}
+\begin{itemize}
+  \item Engenharia: requisitos, arquitetura de software, testes, qualidade, integração contínua
+  \item Tecnologias: Java, Spring Boot, PostgreSQL, Docker, Kubernetes, Amazon Web Services (AWS)
+  \item Processos: Scrum, Kanban, revisão de código
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Engenharia de Software: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\regra{Gupy: conta quando a empresa personaliza a ordenação.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\end{document}

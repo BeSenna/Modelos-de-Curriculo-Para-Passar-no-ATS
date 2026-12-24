@@ -1,0 +1,126 @@
+% Currículo de Direito para Workday (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Imagens pioram a leitura.
+% - Um dado por linha facilita conferir o formulário.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Direito para Workday, com dados fictícios.} Imagens pioram a leitura. Um dado por linha facilita conferir o formulário.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Rafael Exemplo Nunes\par}
+{\large Advogado Trabalhista Júnior\par}
+São Paulo, SP | (11) 90000-0000 | rafael.exemplo@example.com\par
+OAB/SP 000.000 | linkedin.com/in/rafael-exemplo\par
+\dica{Direito: informe a inscrição com o estado. Ainda não tem? Escreva ``Aprovado no Exame de Ordem'' apenas se for o caso. O número acima é fictício.}
+
+\section*{Resumo Profissional}
+\dica{Direito: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Advogado com quase três anos de experiência em contencioso trabalhista empresarial. Acompanho carteira de 120 processos. Busco vaga de Advogado Trabalhista Júnior.\par
+
+\section*{Experiência Profissional}
+\dica{Direito: formação e experiência podem ser divulgadas. Por cautela, não cite clientes, casos concretos nem percentual de êxito, principalmente no LinkedIn, que é público.}
+\regra{Workday: o preenchimento automático varia com o formato e a ordem das palavras. Confira cada campo e mantenha um só padrão de data.}
+\vspace{3pt}
+Cargo: Advogado Trabalhista\par
+Empresa: Escritório Exemplo Advogados\par
+Local: São Paulo, SP\par
+Início: 02/2024\par
+Término: Atual\par
+Atividades:\par
+\begin{itemize}
+  \item Elaboro defesas, recursos e cálculos preliminares em carteira de 120 processos.
+  \item Realizei mais de 80 audiências iniciais e de instrução em dois anos.
+\end{itemize}
+\vspace{3pt}
+Cargo: Estagiário de Direito\par
+Empresa: Empresa Fictícia Ltda.\par
+Local: São Paulo, SP\par
+Início: 01/2022\par
+Término: 12/2023\par
+Atividades:\par
+\begin{itemize}
+  \item Controlei prazos e publicações de 200 processos.
+  \item Organizei modelo de contratos usado por três áreas da empresa.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Direito: inclua pós-graduação com a área completa e só títulos que você consiga comprovar.}
+\vspace{3pt}
+Instituição: Faculdade Exemplo\par
+Curso: Direito\par
+Grau: Bacharelado\par
+Início: 02/2019\par
+Conclusão: 12/2023\par
+
+\section*{Habilidades}
+\dica{Direito: cite os sistemas de processo eletrônico e de gestão jurídica que você usa.}
+\regra{Workday: este campo não é preenchido automaticamente. Copie daqui para o formulário.}
+\begin{itemize}
+  \item Peças processuais, audiências, negociação de acordos
+  \item Sistemas: Processo Judicial Eletrônico (PJe), e-SAJ, pacote Office
+\end{itemize}
+
+\section*{Áreas de Atuação}
+\dica{Direito: liste as áreas como aparecem na vaga. Só use o termo especialista se tiver título que comprove.}
+\begin{itemize}
+  \item Direito do Trabalho, contencioso e consultivo
+  \item Contratos de prestação de serviços
+\end{itemize}
+
+\section*{Cursos e Certificações}
+\dica{Direito: prefira cursos ligados à área da vaga, com ano.}
+\begin{itemize}
+  \item Curso de Cálculos Trabalhistas, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Direito: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\regra{Workday: este campo não é preenchido automaticamente. Informe no formulário.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\end{document}

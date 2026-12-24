@@ -1,0 +1,114 @@
+% Currículo de Técnico de Enfermagem para Abler (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - O cadastro pode ser preenchido a partir de um arquivo de currículo ou do LinkedIn: revise os campos.
+% - O texto "Sobre mim" é gerado por IA: corrija antes de salvar.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Técnico de Enfermagem para Abler, com dados fictícios.} O cadastro pode ser preenchido a partir de um arquivo de currículo ou do LinkedIn: revise os campos. O texto ``Sobre mim'' é gerado por IA: corrija antes de salvar.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Jéssica Exemplo Batista\par}
+{\large Técnica de Enfermagem\par}
+Ribeirão Preto, SP | (16) 90000-0000 | jessica.exemplo@example.com\par
+COREN-SP-000000-TE\par
+\dica{Técnico de Enfermagem: use a inscrição no padrão do Cofen, com a categoria TE. Se você é auxiliar, a categoria é AE. O número acima é fictício.}
+\regra{Abler: e-mail, telefone e localização são obrigatórios no cadastro, que também pede área de interesse, pretensão salarial e nível de interesse.}
+
+\section*{Resumo Profissional}
+\dica{Técnico de Enfermagem: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Técnica de enfermagem com quatro anos de experiência em pronto atendimento e internação. Atendo em média 40 pacientes por plantão. Busco vaga de Técnica de Enfermagem.\par
+
+\section*{Habilidades}
+\dica{Técnico de Enfermagem: use os termos da vaga: procedimentos, setores e sistemas de prontuário.}
+\begin{itemize}
+  \item Assistência: sinais vitais, medicação, punção venosa, curativos, coleta de sangue
+  \item Rotinas: passagem de plantão, registro de enfermagem, prevenção de infecções
+  \item Sistemas: prontuário eletrônico do paciente
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Técnico de Enfermagem: cite setor, número de pacientes ou leitos e procedimentos. Descreva só atividades da sua categoria e nunca identifique pacientes.}
+\regra{Abler: escreva datas, empresa e cargo sempre no mesmo padrão.}
+\cargo{Técnica de Enfermagem, Pronto Atendimento | Hospital Fictício Ltda.}
+06/2024 - Atual | Ribeirão Preto, SP\par
+\begin{itemize}
+  \item Verifico sinais vitais, administro medicamentos prescritos e faço punção venosa, sob supervisão do enfermeiro.
+  \item Atendo em média 40 pacientes por plantão na sala de medicação.
+\end{itemize}
+\cargo{Técnica de Enfermagem, Internação | Clínica Exemplo S.A.}
+03/2022 - 05/2024 | Sertãozinho, SP\par
+\begin{itemize}
+  \item Prestei cuidados de higiene, conforto e mobilização a até oito pacientes por plantão.
+  \item Participei de ação de prevenção de quedas em unidade de 30 leitos.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Técnico de Enfermagem: informe o curso técnico e a situação. Tem especialização técnica? O registro dela no Coren é obrigatório: registre antes de divulgar.}
+\cargo{Técnico em Enfermagem | Escola Técnica Exemplo}
+02/2020 - 12/2021 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Técnico de Enfermagem: informe o ano e a validade quando o curso precisar de renovação.}
+\begin{itemize}
+  \item Suporte Básico de Vida, Escola Exemplo, 2025
+  \item Curso de Coleta de Sangue, Escola Exemplo, 2024
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Técnico de Enfermagem: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo
+\end{itemize}
+
+\section*{Disponibilidade}
+\dica{Técnico de Enfermagem: escala e turno ajudam muito nesse tipo de vaga.}
+\begin{itemize}
+  \item Início: imediato
+  \item Escala: 12x36, diurna ou noturna
+  \item Contratação: CLT
+\end{itemize}
+
+\end{document}

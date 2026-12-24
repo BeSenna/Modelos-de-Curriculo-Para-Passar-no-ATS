@@ -1,0 +1,121 @@
+% Currículo de Arquitetura para Sólides (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - A Candidatura Rápida aceita currículo em PDF ou importado do LinkedIn. Editou no Word? Salve como PDF.
+% - O teste Profiler faz parte do processo: responda com sinceridade.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Arquitetura para Sólides, com dados fictícios.} A Candidatura Rápida aceita currículo em PDF ou importado do LinkedIn. Editou no Word? Salve como PDF. O teste Profiler faz parte do processo: responda com sinceridade.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Renata Exemplo Farias\par}
+{\large Arquiteta e Urbanista\par}
+Florianópolis, SC | (48) 90000-0000 | renata.exemplo@example.com\par
+CAU A00000-0 | Portfólio: portfolio.example.com/renata\par
+\dica{Arquitetura: o título de arquiteto e urbanista exige registro no CAU. O número acima é fictício.}
+
+\section*{Resumo Profissional}
+\dica{Arquitetura: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Arquiteta e urbanista com quatro anos de experiência em projetos residenciais e de interiores. Participei de 20 projetos, do estudo preliminar ao executivo. Busco vaga de Arquiteta de Projetos.\par
+
+\section*{Habilidades Técnicas}
+\dica{Arquitetura: separe programas de etapas de projeto.}
+\regra{Sólides: pode ser pedido depois da inscrição. Acompanhe o e-mail.}
+\begin{itemize}
+  \item Programas: AutoCAD, Revit, SketchUp, Adobe Photoshop
+  \item Projeto: estudo preliminar, projeto legal, projeto executivo, compatibilização
+\end{itemize}
+
+\section*{Competências Comportamentais}
+\dica{Arquitetura: não liste adjetivos soltos. Para cada competência, conte uma situação real que a comprove.}
+\regra{Sólides: apoia a conversa sobre o Profiler, o teste comportamental da plataforma.}
+\begin{itemize}
+  \item Colaboração: compatibilizo projetos com equipes de estrutura e instalações.
+  \item Comunicação: apresento propostas e revisões aos clientes.
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Arquitetura: informe tipo de projeto, área, etapas e o que ficou sob sua responsabilidade.}
+\cargo{Arquiteta de Projetos | Escritório Fictício Ltda.}
+04/2024 - Atual | Florianópolis, SC\par
+\begin{itemize}
+  \item Desenvolvo projetos executivos de residências de 150 a 400 metros quadrados.
+  \item Compatibilizei projetos com Modelagem da Informação da Construção (BIM), reduzindo as revisões em obra de oito para três por projeto.
+\end{itemize}
+\cargo{Arquiteta Júnior | Arquitetura Exemplo Ltda.}
+02/2022 - 03/2024 | São José, SC\par
+\begin{itemize}
+  \item Elaborei estudos preliminares, detalhamentos e imagens 3D de 12 projetos.
+  \item Acompanhei cinco obras com visitas semanais.
+\end{itemize}
+
+\section*{Projetos em Destaque}
+\dica{Arquitetura: o Código de Ética do CAU proíbe assumir autoria de trabalho alheio. Diga qual foi a sua parte e dê crédito aos demais autores.}
+\cargo{Residência Exemplo | Projeto de 280 metros quadrados}
+03/2025 - 09/2025 | portfolio.example.com/residencia\par
+\begin{itemize}
+  \item Coautora: projeto executivo e detalhamento de interiores.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Arquitetura: curso, instituição e situação.}
+\regra{Sólides: pode ser pedido depois da inscrição. Acompanhe o e-mail.}
+\cargo{Bacharelado em Arquitetura e Urbanismo | Universidade Exemplo}
+02/2017 - 12/2021 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Arquitetura: cursos de programas e de normas técnicas, com ano.}
+\begin{itemize}
+  \item Curso de Revit Avançado, Escola Exemplo, 2024
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Arquitetura: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\regra{Sólides: pode ser pedido depois da inscrição. Acompanhe o e-mail.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\end{document}

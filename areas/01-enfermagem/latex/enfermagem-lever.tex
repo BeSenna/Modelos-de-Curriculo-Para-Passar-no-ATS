@@ -1,0 +1,107 @@
+% Currículo de Enfermagem para Lever (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Lê Word e PDF, mas não imagens. Documentos escaneados podem não ser lidos.
+% - Teste: se der para selecionar o texto do PDF, ele pode ser lido.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Enfermagem para Lever, com dados fictícios.} Lê Word e PDF, mas não imagens. Documentos escaneados podem não ser lidos. Teste: se der para selecionar o texto do PDF, ele pode ser lido.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Camila Exemplo Rocha\par}
+{\large Enfermeira Assistencial\par}
+Niterói, RJ | (21) 90000-0000 | camila.exemplo@example.com\par
+COREN-RJ-000000-ENF | linkedin.com/in/camila-exemplo\par
+\dica{Enfermagem: use a inscrição no padrão do Cofen: sigla, estado, número e categoria (ENF, TE ou AE). O número acima é fictício.}
+\regra{Lever: o sistema extrai nome, empresa e contatos. Confira esses dados depois do envio.}
+
+\section*{Resumo Profissional}
+\dica{Enfermagem: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Enfermeira com quatro anos de experiência em clínica médica e terapia intensiva adulto. Liderei equipe de seis técnicos por plantão. Busco vaga de Enfermeira Assistencial em Unidade de Terapia Intensiva (UTI).\par
+
+\section*{Experiência Profissional}
+\dica{Enfermagem: cite setor, número de leitos, equipe e protocolos. Nunca inclua dados que identifiquem pacientes.}
+\regra{Lever: por escolha deste modelo, a empresa fica sozinha na primeira linha, e o cargo, na linha de baixo. Assim, um nome longo não quebra no meio do cargo.}
+\cargo{Hospital Fictício Ltda.}
+Enfermeira Assistencial, Terapia Intensiva Adulto | 03/2024 - Atual | Niterói, RJ\par
+\begin{itemize}
+  \item Presto assistência direta em unidade de 10 leitos, com supervisão de seis técnicos de enfermagem.
+  \item Participei da implantação de checklist de cateter venoso central, com adesão de 95\% da equipe.
+\end{itemize}
+\cargo{Clínica Exemplo S.A.}
+Enfermeira, Clínica Médica | 02/2022 - 02/2024 | Rio de Janeiro, RJ\par
+\begin{itemize}
+  \item Coordenei a escala e a passagem de plantão em unidade de 24 leitos.
+  \item Treinei 15 profissionais em administração segura de medicamentos.
+\end{itemize}
+
+\section*{Habilidades}
+\dica{Enfermagem: use os termos da vaga: procedimentos, setores e sistemas de prontuário.}
+\begin{itemize}
+  \item Assistência: terapia intensiva, clínica médica, curativos, punção venosa
+  \item Gestão: escala, supervisão de equipe, indicadores de qualidade
+  \item Sistemas: prontuário eletrônico do paciente
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Enfermagem: só divulgue a pós-graduação já registrada no Coren: o Cofen proíbe anunciar título sem registro.}
+\cargo{Especialização em Terapia Intensiva Adulto | Faculdade Exemplo}
+03/2023 - 08/2024 | Concluído, título registrado no Coren\par
+\cargo{Bacharelado em Enfermagem | Universidade Exemplo}
+02/2017 - 12/2021 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Enfermagem: informe o ano e a validade quando o curso precisar de renovação.}
+\begin{itemize}
+  \item Suporte Básico de Vida, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Enfermagem: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Espanhol: básico
+\end{itemize}
+
+\end{document}

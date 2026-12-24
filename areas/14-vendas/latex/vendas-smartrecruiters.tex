@@ -1,0 +1,111 @@
+% Currículo de Vendas para SmartRecruiters (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Prefira DOCX, com até 2 MB e seu nome no nome do arquivo.
+% - Use títulos de seção simples e cargos comuns.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Vendas para SmartRecruiters, com dados fictícios.} Prefira DOCX, com até 2 MB e seu nome no nome do arquivo. Use títulos de seção simples e cargos comuns.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Patrícia Exemplo Lima\par}
+{\large Executiva de Vendas\par}
+Recife, PE | (81) 90000-0000 | patricia.exemplo@example.com\par
+linkedin.com/in/patricia-exemplo\par
+\dica{Vendas: vendedor contratado pela CLT não precisa de conselho. Já o representante comercial autônomo deve informar o registro no Core.}
+
+\section*{Resumo Profissional}
+\dica{Vendas: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Executiva de vendas com seis anos de experiência em vendas entre empresas (B2B). Superei a meta anual, com 115\% de atingimento. Busco vaga de Executiva de Vendas.\par
+
+\section*{Habilidades}
+\dica{Vendas: cite etapas do funil, canais e o sistema de gestão de clientes que você usa.}
+\regra{SmartRecruiters: use só abreviações conhecidas. Escreva as demais por extenso na primeira vez.}
+\begin{itemize}
+  \item Vendas: prospecção, negociação, pós-venda, gestão de carteira
+  \item Ferramentas: sistema de gestão de clientes (CRM), Excel, WhatsApp Business
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Vendas: informe meta, percentual atingido, carteira e ciclo de venda. Use percentuais quando os valores forem sigilosos.}
+\regra{SmartRecruiters: a plataforma recomenda datas completas, com dia, mês e ano. Consulte sua carteira de trabalho e mantenha a ordem cronológica, da mais recente à mais antiga.}
+\cargo{Executiva de Vendas | Distribuidora Fictícia Ltda.}
+01/01/2024 - Atual | Recife, PE\par
+\begin{itemize}
+  \item Atingi 115\% da meta anual, com carteira de 80 clientes ativos.
+  \item Conquistei 22 novos clientes por prospecção ativa em 12 meses.
+\end{itemize}
+\cargo{Vendedora Interna | Comércio Exemplo S.A.}
+01/03/2020 - 31/12/2023 | Olinda, PE\par
+\begin{itemize}
+  \item Mantive média de 104\% da meta por três anos seguidos.
+  \item Treinei quatro novos vendedores no processo de atendimento.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Vendas: curso, instituição e situação.}
+\regra{SmartRecruiters: use datas completas também aqui. Consulte seu diploma ou histórico escolar.}
+\cargo{Tecnólogo em Gestão Comercial | Faculdade Exemplo}
+01/02/2018 - 30/06/2020 | Concluído\par
+
+\section*{Informações Adicionais}
+\dica{Vendas: CNH e viagens só se a vaga pedir. Informe a categoria, nunca o número do documento.}
+\begin{itemize}
+  \item CNH categoria B | Disponibilidade para viagens
+\end{itemize}
+
+\section*{Cursos e Certificações}
+\dica{Vendas: cursos de negociação, produto ou CRM têm mais peso.}
+\begin{itemize}
+  \item Curso de Negociação, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Vendas: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Espanhol: intermediário
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,115 @@
+% Currículo de Recursos Humanos para SmartRecruiters (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Prefira DOCX, com até 2 MB e seu nome no nome do arquivo.
+% - Use títulos de seção simples e cargos comuns.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Recursos Humanos para SmartRecruiters, com dados fictícios.} Prefira DOCX, com até 2 MB e seu nome no nome do arquivo. Use títulos de seção simples e cargos comuns.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Fernanda Exemplo Pires\par}
+{\large Analista de Recursos Humanos\par}
+Curitiba, PR | (41) 90000-0000 | fernanda.exemplo@example.com\par
+linkedin.com/in/fernanda-exemplo\par
+\dica{Recursos Humanos: tem registro no CRA ou no CRP? Informe. A exigência do CRA para analistas de RH é discutida na Justiça.}
+
+\section*{Resumo Profissional}
+\dica{Recursos Humanos: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Analista de Recursos Humanos (RH) com quatro anos de experiência em seleção, integração e rotinas de pessoal. Reduzi de 45 para 28 dias o prazo médio de contratação. Busco vaga de Analista de Recursos Humanos.\par
+
+\section*{Habilidades}
+\dica{Recursos Humanos: só cite testes psicológicos se você for psicólogo: o uso é privativo da profissão.}
+\regra{SmartRecruiters: use só abreviações conhecidas. Escreva as demais por extenso na primeira vez.}
+\begin{itemize}
+  \item Seleção: divulgação de vagas, triagem, entrevista por competências
+  \item Desenvolvimento: treinamento, integração, pesquisa de clima, avaliação de desempenho
+  \item Rotinas: benefícios, admissão, folha de ponto, eSocial
+  \item Ferramentas: Gupy, TOTVS RM, Excel, Power BI
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Recursos Humanos: informe vagas por mês, prazo de contratação, rotatividade ou número de pessoas atendidas. Não exponha dados de candidatos ou empregados.}
+\regra{SmartRecruiters: a plataforma recomenda datas completas, com dia, mês e ano. Consulte sua carteira de trabalho e mantenha a ordem cronológica, da mais recente à mais antiga.}
+\cargo{Analista de Recursos Humanos | Indústria Fictícia Ltda.}
+01/03/2024 - Atual | Curitiba, PR\par
+\begin{itemize}
+  \item Conduzo em média 12 processos seletivos por mês, do alinhamento da vaga à admissão.
+  \item Reduzi de 45 para 28 dias o prazo médio de contratação com triagem padronizada.
+\end{itemize}
+\cargo{Assistente de Recursos Humanos | Serviços Exemplo S.A.}
+01/01/2022 - 29/02/2024 | São José dos Pinhais, PR\par
+\begin{itemize}
+  \item Organizei a integração de 150 novos empregados.
+  \item Controlei benefícios, férias e documentos de 320 pessoas.
+\end{itemize}
+
+\section*{Projetos}
+\dica{Recursos Humanos: diga o problema, a ação e a mudança no indicador.}
+\cargo{Programa de Integração | Projeto interno}
+01/05/2025 - 30/09/2025 | Curitiba, PR\par
+\begin{itemize}
+  \item Criei roteiro de 30 dias para novos empregados e reduzi as saídas no período de experiência de 18\% para 11\%.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Recursos Humanos: Gestão de Recursos Humanos, Administração e Psicologia são comuns na área. Informe a situação.}
+\regra{SmartRecruiters: use datas completas também aqui. Consulte seu diploma ou histórico escolar.}
+\cargo{Tecnólogo em Gestão de Recursos Humanos | Faculdade Exemplo}
+01/02/2020 - 31/12/2021 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Recursos Humanos: cursos de seleção, legislação trabalhista e análise de dados têm mais peso.}
+\begin{itemize}
+  \item Curso de Entrevista por Competências, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Recursos Humanos: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\end{document}

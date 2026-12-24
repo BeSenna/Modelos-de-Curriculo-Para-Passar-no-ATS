@@ -1,0 +1,115 @@
+% Currículo de Infraestrutura de TI para SmartRecruiters (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Prefira DOCX, com até 2 MB e seu nome no nome do arquivo.
+% - Use títulos de seção simples e cargos comuns.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Infraestrutura de TI para SmartRecruiters, com dados fictícios.} Prefira DOCX, com até 2 MB e seu nome no nome do arquivo. Use títulos de seção simples e cargos comuns.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Vanessa Exemplo Cardoso\par}
+{\large Analista de Infraestrutura de TI\par}
+Brasília, DF | (61) 90000-0000 | vanessa.exemplo@example.com\par
+linkedin.com/in/vanessa-exemplo | github.com/vanessa-exemplo\par
+\dica{Infraestrutura de TI: inclua GitHub se tiver scripts ou automações para mostrar. Não há conselho profissional para a ocupação.}
+
+\section*{Resumo Profissional}
+\dica{Infraestrutura de TI: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Analista de infraestrutura com cinco anos de experiência em servidores, redes e nuvem. Mantive 99,9\% de disponibilidade em ambiente com 120 servidores. Busco vaga de Analista de Infraestrutura de Tecnologia da Informação (TI).\par
+
+\section*{Habilidades}
+\dica{Infraestrutura de TI: separe servidores, redes, nuvem e monitoramento, com o nome usado na vaga.}
+\regra{SmartRecruiters: use só abreviações conhecidas. Escreva as demais por extenso na primeira vez.}
+\begin{itemize}
+  \item Servidores: Linux, Windows Server, VMware, Active Directory
+  \item Redes: roteamento, switches, firewall, rede privada virtual (VPN)
+  \item Nuvem e automação: Amazon Web Services (AWS), Docker, Terraform, Ansible
+  \item Monitoramento e cópias de segurança: Zabbix, Grafana, Veeam
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Infraestrutura de TI: informe quantidade de servidores ou filiais, disponibilidade, custo e tempo de recuperação.}
+\regra{SmartRecruiters: a plataforma recomenda datas completas, com dia, mês e ano. Consulte sua carteira de trabalho e mantenha a ordem cronológica, da mais recente à mais antiga.}
+\cargo{Analista de Infraestrutura de TI | Data Center Fictício Ltda.}
+01/02/2024 - Atual | Brasília, DF\par
+\begin{itemize}
+  \item Administro 120 servidores Linux e Windows, com disponibilidade de 99,9\%.
+  \item Automatizei a criação de servidores com Ansible e Terraform, reduzindo o prazo de dois dias para uma hora.
+\end{itemize}
+\cargo{Administradora de Redes | Telecom Exemplo S.A.}
+01/03/2021 - 31/01/2024 | Taguatinga, DF\par
+\begin{itemize}
+  \item Configurei roteadores, switches e firewalls em 18 filiais.
+  \item Implantei monitoramento com Zabbix e reduzi em 40\% o tempo de resposta a falhas.
+\end{itemize}
+
+\section*{Projetos}
+\dica{Infraestrutura de TI: descreva ambiente, ferramenta e resultado. Não divulgue endereços, topologia ou nomes de servidores.}
+\cargo{Migração para a Nuvem | Projeto de infraestrutura}
+01/05/2025 - 30/11/2025 | Brasília, DF\par
+\begin{itemize}
+  \item Migrei 35 servidores para a AWS, com redução de 22\% no custo mensal.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Infraestrutura de TI: curso técnico, tecnólogo e graduação contam. Informe a situação.}
+\regra{SmartRecruiters: use datas completas também aqui. Consulte seu diploma ou histórico escolar.}
+\cargo{Tecnólogo em Redes de Computadores | Faculdade Exemplo}
+01/02/2018 - 31/12/2020 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Infraestrutura de TI: muitas certificações vencem. Informe o ano e a validade.}
+\begin{itemize}
+  \item Cisco Certified Network Associate (CCNA), 2025, válida até 2028
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Infraestrutura de TI: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: avançado
+\end{itemize}
+
+\end{document}

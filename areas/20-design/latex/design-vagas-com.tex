@@ -1,0 +1,120 @@
+% Currículo de Design para Vagas.com (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - Roteiro na ordem do formulário do site, para copiar campo a campo.
+% - O site também pede áreas de interesse, pretensão salarial, região e último salário.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Design para Vagas.com, com dados fictícios.} Roteiro na ordem do formulário do site, para copiar campo a campo. O site também pede áreas de interesse, pretensão salarial, região e último salário.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Felipe Exemplo Castro\par}
+{\large Designer Gráfico\par}
+Porto Alegre, RS | (51) 90000-0000 | felipe.exemplo@example.com\par
+Portfólio: portfolio.example.com/felipe | linkedin.com/in/felipe-exemplo\par
+\dica{Design: o portfólio é o item mais importante: teste o link. O visual fica no portfólio, e o currículo fica simples. Não há conselho para a ocupação.}
+
+\section*{Objetivo Profissional}
+\regra{Vagas.com: use o cargo igual ao do anúncio, para bater com a busca do recrutador.}
+Designer Gráfico\par
+
+\section*{Resumo Profissional}
+\dica{Design: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+\regra{Vagas.com: inclua as palavras-chave da função.}
+Designer gráfico com quatro anos de experiência em identidade visual e redes sociais. Criei a identidade de 15 marcas. Busco vaga de Designer Gráfico.\par
+
+\section*{Formação Acadêmica}
+\dica{Design: curso, instituição e situação.}
+\regra{Vagas.com: o site reúne aqui a formação acadêmica e a complementar.}
+\cargo{Tecnólogo em Design Gráfico | Faculdade Exemplo}
+02/2019 - 12/2021 | Concluído\par
+
+\section*{Idiomas}
+\dica{Design: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo | Inglês: intermediário
+\end{itemize}
+
+\section*{Histórico Profissional}
+\dica{Design: explique o problema, sua participação e o resultado da peça ou campanha.}
+\regra{Vagas.com: para cada cargo, descreva atribuições e resultados, com as palavras-chave da função.}
+\cargo{Designer Gráfico | Agência Fictícia Ltda.}
+03/2024 - Atual | Porto Alegre, RS\par
+\begin{itemize}
+  \item Crio peças para redes sociais, impressos e campanhas de oito clientes.
+  \item Padronizei os modelos de publicação, reduzindo o prazo de entrega de três dias para um.
+\end{itemize}
+\cargo{Assistente de Design | Estúdio Exemplo Ltda.}
+01/2022 - 02/2024 | Porto Alegre, RS\par
+\begin{itemize}
+  \item Desenvolvi identidade visual e manual de marca para 15 pequenas empresas.
+  \item Preparei arquivos para impressão, com revisão de cor e corte.
+\end{itemize}
+
+\section*{Projetos em Destaque}
+\dica{Design: diga sua função e só mostre trabalhos que o cliente permitiu divulgar.}
+\regra{Vagas.com: sem campo próprio na lista do site. Leve este conteúdo para o resumo ou o histórico.}
+\cargo{Identidade Visual, Café Exemplo | Projeto freelancer}
+05/2025 - 07/2025 | portfolio.example.com/cafe\par
+\begin{itemize}
+  \item Criei logotipo, embalagem e cardápio, usados em três lojas.
+\end{itemize}
+
+\section*{Conhecimentos Técnicos}
+\dica{Design: escreva o nome completo dos programas e não use barras de nível.}
+\regra{Vagas.com: sem campo próprio na lista do site. Distribua estas palavras no resumo e no histórico.}
+\begin{itemize}
+  \item Programas: Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Figma
+  \item Áreas: identidade visual, embalagem, redes sociais, editorial
+\end{itemize}
+
+\section*{Informações Complementares}
+\dica{Design: cursos de programas e de áreas do design, com ano.}
+\regra{Vagas.com: certificados e trabalho voluntário vão neste campo.}
+\begin{itemize}
+  \item Curso de Design de Embalagem, Escola Exemplo, 2024
+\end{itemize}
+
+\end{document}

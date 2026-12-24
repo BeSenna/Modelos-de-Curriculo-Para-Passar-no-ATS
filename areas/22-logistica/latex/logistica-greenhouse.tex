@@ -1,0 +1,115 @@
+% Currículo de Logística para Greenhouse (EXEMPLO COM DADOS FICTÍCIOS)
+% Compile com pdfLaTeX, padrão do Overleaf.
+% - O leitor não processa arquivos acima de 2,5 MB.
+% - Evite colunas, tabelas e imagens. O leitor pode falhar com dados fictícios: não teste com este exemplo sem editar.
+
+\documentclass[11pt,a4paper]{article}
+% --- Mantém o texto legível por máquina: não remova ---
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{microtype}
+% Sem ligaduras e kerning: evita que leitores separem palavras ("T exto")
+\DisableLigatures{encoding=*,family=*}
+% --- Layout ---
+\usepackage[brazilian]{babel}
+\usepackage[hmargin=1.8cm,vmargin=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{label={-},leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+% Evita título de seção sozinho no fim da página (só na versão com dicas)
+\usepackage{etoolbox,needspace}
+\pretocmd{\section}{\ifdicas\needspace{6\baselineskip}\fi}{}{}
+\newcommand{\cargo}[1]{\vspace{2pt}\textbf{#1}\par\nobreak}
+% Evita que uma lista fique separada do seu título na troca de página
+\makeatletter\@beginparpenalty=10000\makeatother
+
+% ============ DICAS ============
+% As dicas da área aparecem em azul e as da plataforma, em verde.
+% ANTES DE ENVIAR SEU CURRÍCULO, troque \dicastrue por \dicasfalse:
+\newif\ifdicas
+\dicastrue
+\newcommand{\dica}[1]{\ifdicas{\small\itshape\color{blue!60!black}#1\par}\nobreak\fi}
+\newcommand{\regra}[1]{\ifdicas{\small\itshape\color{green!40!black}#1\par}\nobreak\fi}
+% Opcional: coloque seu nome em pdfauthor. Ele aparece nas propriedades do PDF.
+\hypersetup{pdftitle={Currículo},pdfauthor={}}
+
+\begin{document}
+\ifdicas{\small\color{green!40!black}\textbf{Logística para Greenhouse, com dados fictícios.} O leitor não processa arquivos acima de 2,5 MB. Evite colunas, tabelas e imagens. O leitor pode falhar com dados fictícios: não teste com este exemplo sem editar.\par}\vspace{4pt}\fi
+
+{\LARGE\bfseries Anderson Exemplo Ribeiro\par}
+{\large Operador de Empilhadeira\par}
+Betim, MG | (31) 90000-0000 | anderson.exemplo@example.com\par
+CNH categoria B\par
+\dica{Logística: a NR-11 não exige CNH, mas algumas empresas pedem. Informe só a categoria, nunca o número do documento.}
+\regra{Greenhouse: nome e contatos ficam no corpo da página, nunca em cabeçalho, rodapé ou caixa de texto.}
+
+\section*{Resumo Profissional}
+\dica{Logística: em até três linhas: o que você faz, uma prova concreta e o cargo que procura, com o nome usado no anúncio.}
+Operador de empilhadeira com dois anos na função, sem acidentes, e quatro anos de experiência em logística. Busco vaga de Operador de Empilhadeira.\par
+
+\section*{Habilidades}
+\dica{Logística: cite equipamentos, rotinas e sistemas pelo nome usado na vaga.}
+\begin{itemize}
+  \item Equipamentos: empilhadeira elétrica, retrátil, paleteira, coletor de dados
+  \item Rotinas: recebimento, separação, conferência, expedição, inventário
+\end{itemize}
+
+\section*{Experiência Profissional}
+\dica{Logística: diga o que operava, quanto movimentava, em que turno e com qual cuidado de segurança.}
+\regra{Greenhouse: escreva o cargo por extenso (Operador de Empilhadeira, não Op. Emp.) e a empresa com identificador, como Ltda. ou S.A., quando existir.}
+\cargo{Operador de Empilhadeira | Distribuidora Fictícia Ltda.}
+08/2024 - Atual | Betim, MG\par
+\begin{itemize}
+  \item Opero empilhadeira elétrica e retrátil, movimentando cerca de 150 paletes por turno.
+  \item Completei dois anos sem acidentes na função.
+\end{itemize}
+\cargo{Auxiliar de Logística | Transportes Exemplo S.A.}
+05/2022 - 07/2024 | Contagem, MG\par
+\begin{itemize}
+  \item Separei e conferi em média 200 pedidos por dia com coletor de dados.
+  \item Participei do inventário mensal, com 98\% de precisão.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+\dica{Logística: ensino fundamental ou médio também entra. Informe a situação.}
+\regra{Greenhouse: mantenha o mesmo padrão de data e de título em todas as seções.}
+\cargo{Ensino Médio | Escola Estadual Exemplo}
+02/2017 - 12/2019 | Concluído\par
+
+\section*{Cursos e Certificações}
+\dica{Logística: a NR-11 pede treinamento dado pela empresa e cartão de operador, que vale um ano. O treinamento em si não tem prazo fixado na norma.}
+\begin{itemize}
+  \item Treinamento de Operador de Empilhadeira (NR-11), Distribuidora Fictícia Ltda., 2024
+  \item Cartão de operador revalidado em 08/2026
+  \item Curso de Segurança no Trabalho, Escola Exemplo, 2025
+\end{itemize}
+
+\section*{Idiomas}
+\dica{Logística: informe o nível com honestidade, pois ele pode ser testado na entrevista.}
+\begin{itemize}
+  \item Português: nativo
+\end{itemize}
+
+\section*{Disponibilidade}
+\dica{Logística: turno e início ajudam muito nesse tipo de vaga.}
+\begin{itemize}
+  \item Início: imediato
+  \item Turnos: manhã, tarde ou noite
+  \item Contratação: CLT
+\end{itemize}
+
+\end{document}
